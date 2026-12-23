@@ -1,0 +1,12 @@
+{
+  "185.220.101.4": {
+    "malicious": true,
+    "tag": "tor-exit / credential-stuffing",
+    "confidence": 0.9
+  },
+  "198.51.100.77": {
+    "malicious": true,
+    "tag": "suspicious-outbound",
+    "confidence": 0.72
+  }
+}

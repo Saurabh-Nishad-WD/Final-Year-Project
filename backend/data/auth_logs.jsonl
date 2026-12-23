@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-21T03:10:00Z", "user": "alice", "ip": "185.220.101.4", "status": "FAIL", "host": "vpn-gw-01"}
+{"timestamp": "2026-12-21T03:11:00Z", "user": "alice", "ip": "185.220.101.4", "status": "FAIL", "host": "vpn-gw-01"}
+{"timestamp": "2026-12-21T03:12:00Z", "user": "alice", "ip": "185.220.101.4", "status": "FAIL", "host": "vpn-gw-01"}
+{"timestamp": "2026-12-21T03:14:00Z", "user": "alice", "ip": "185.220.101.4", "status": "SUCCESS", "host": "vpn-gw-01"}
+{"timestamp": "2026-12-21T04:02:00Z", "user": "svc-deploy", "ip": "10.0.14.22", "status": "SUCCESS", "host": "app-srv-02"}
+{"timestamp": "2026-12-21T04:15:00Z", "user": "bob", "ip": "198.51.100.77", "status": "FAIL", "host": "proxy-01"}
