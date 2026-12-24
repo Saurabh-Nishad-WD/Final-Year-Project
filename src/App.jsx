@@ -1,23 +1,54 @@
- 
-import { useState } from "react";
-import { Menu } from "lucide-react";
+import { useEffect, useState } from 'react';
+import { Menu } from 'lucide-react';
+import { SocProvider, useSoc } from './context/SocContext';
+import Sidebar from './components/Sidebar';
+import Topbar from './components/Topbar';
+import AlertDrawer from './components/AlertDrawer';
+import CopilotDrawer from './components/CopilotDrawer';
+import CommandPalette from './components/CommandPalette';
+import SimulateModal from './components/SimulateModal';
+import ToastContainer from './components/ToastContainer';
+import DashboardView from './components/views/DashboardView';
+import AlertsView from './components/views/AlertsView';
+import IncidentsView from './components/views/IncidentsView';
+import ThreatIntelView from './components/views/ThreatIntelView';
+import AgentsView from './components/views/AgentsView';
+import AssistantView from './components/views/AssistantView';
+import ReportsView from './components/views/ReportsView';
+import SettingsView from './components/views/SettingsView';
+import './App.css';
 
-import Sidebar from "./components/Sidebar";
-import Topbar from "./components/Topbar";
-import StatCard from "./components/StatCard";
-import ThreatActivity from "./components/ThreatActivity";
-import Alerts from "./components/Alerts";
-import AIAgents from "./components/AIAgents";
-
-import "./App.css";
-
-function App() {
+function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { activeView } = useSoc();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeView]);
+
+  const renderView = () => {
+    switch (activeView) {
+      case 'alerts':
+        return <AlertsView />;
+      case 'incidents':
+        return <IncidentsView />;
+      case 'intel':
+        return <ThreatIntelView />;
+      case 'agents':
+        return <AgentsView />;
+      case 'assistant':
+        return <AssistantView />;
+      case 'reports':
+        return <ReportsView />;
+      case 'settings':
+        return <SettingsView />;
+      default:
+        return <DashboardView />;
+    }
+  };
 
   return (
     <div className="app">
-
-      {/* Mobile overlay */}
       {sidebarOpen && (
         <div
           className="overlay"
@@ -25,162 +56,41 @@ function App() {
         ></div>
       )}
 
-      {/* Sidebar */}
       <Sidebar
         sidebarOpen={sidebarOpen}
         setSidebarOpen={setSidebarOpen}
       />
 
-      {/* Main */}
       <main className="main">
-
         <Topbar />
 
-        {/* Mobile menu button */}
         <button
-          className="mobile-menu"
+          type="button"
+          className="mobile-menu no-print"
+          aria-label="Open menu"
           onClick={() => setSidebarOpen(true)}
         >
-          <Menu size={22} />
+          <Menu size={21} />
         </button>
 
-        <section className="dashboard">
-
-          {/* Heading */}
-          <div className="dashboard-heading">
-
-            <div>
-              <p className="heading-label">
-                SECURITY OPERATIONS CENTER
-              </p>
-
-              <h1>Security Operations Center</h1>
-
-              <p className="heading-subtitle">
-                AI-powered threat detection & response
-              </p>
-            </div>
-
-            {/* <div className="soc-online">
-              <span></span>
-              SOC STATUS: ONLINE
-            </div> */}
-
-          </div>
-
-
-          {/* Statistics */}
-          <div className="stats-grid">
-
-            <StatCard
-              title="Total Alerts"
-              value="24"
-              change="+12% from yesterday"
-              type="blue"
-            />
-
-            <StatCard
-              title="Critical Threats"
-              value="7"
-              change="+2 since last hour"
-              type="red"
-            />
-
-            <StatCard
-              title="Active Incidents"
-              value="3"
-              change="2 being investigated"
-              type="orange"
-            />
-
-            <StatCard
-              title="AI Accuracy"
-              value="98.7%"
-              change="+0.4% this week"
-              type="green"
-            />
-
-          </div>
-
-
-          {/* Dashboard panels */}
-          <div className="dashboard-grid">
-
-            <ThreatActivity />
-
-            <div className="panel system-panel">
-
-              <div className="panel-title">
-                <div>
-                  <h3>System Health</h3>
-                  <p>Infrastructure status</p>
-                </div>
-
-                <span className="health-status">
-                  ● HEALTHY
-                </span>
-              </div>
-
-              <div className="health-item">
-                <div className="health-name">
-                  <span>SIEM</span>
-                  <b>96%</b>
-                </div>
-
-                <div className="progress">
-                  <span style={{ width: "96%" }}></span>
-                </div>
-              </div>
-
-              <div className="health-item">
-                <div className="health-name">
-                  <span>EDR</span>
-                  <b>99%</b>
-                </div>
-
-                <div className="progress">
-                  <span style={{ width: "99%" }}></span>
-                </div>
-              </div>
-
-              <div className="health-item">
-                <div className="health-name">
-                  <span>Network</span>
-                  <b>94%</b>
-                </div>
-
-                <div className="progress">
-                  <span style={{ width: "94%" }}></span>
-                </div>
-              </div>
-
-              <div className="health-item">
-                <div className="health-name">
-                  <span>AI Engine</span>
-                  <b>98%</b>
-                </div>
-
-                <div className="progress">
-                  <span style={{ width: "98%" }}></span>
-                </div>
-              </div>
-
-            </div>
-
-
-            <Alerts />
-
-            <AIAgents />
-
-          </div>
-
-        </section>
-
+        <div className="workspace">{renderView()}</div>
       </main>
 
+      <AlertDrawer />
+      <CopilotDrawer />
+      <CommandPalette />
+      <SimulateModal />
+      <ToastContainer />
     </div>
   );
 }
 
-export default App;
+function App() {
+  return (
+    <SocProvider>
+      <AppShell />
+    </SocProvider>
+  );
+}
 
+export default App;

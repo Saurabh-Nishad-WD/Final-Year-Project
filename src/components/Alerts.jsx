@@ -1,98 +1,80 @@
- 
-import {
-  AlertTriangle,
-  Clock3,
-  ChevronRight,
-} from "lucide-react";
+import { AlertTriangle, Clock3, ChevronRight, Sparkles } from 'lucide-react';
+import { useSoc } from '../context/SocContext';
+import { timeAgo } from '../utils/format';
 
 function Alerts() {
+  const { state, setSelectedAlertId, setActiveView, runInvestigation } = useSoc();
 
-  const alerts = [
-    {
-      title: "Brute-force attack detected",
-      level: "Critical",
-      time: "2m ago",
-    },
-    {
-      title: "Suspicious PowerShell activity",
-      level: "High",
-      time: "5m ago",
-    },
-    {
-      title: "Malicious IOC detected",
-      level: "Medium",
-      time: "9m ago",
-    },
-    {
-      title: "Unusual login activity",
-      level: "High",
-      time: "14m ago",
-    },
-  ];
+  const recentAlerts = state.alerts.slice(0, 5);
 
   return (
     <div className="panel alerts-panel">
-
       <div className="panel-title">
-
         <div>
           <h3>Recent Alerts</h3>
-          <p>Latest detected threats</p>
+          <p>Click any alert to run AI triage</p>
         </div>
 
-        <button className="view-all">
-          View all
+        <button
+          type="button"
+          className="view-all"
+          onClick={() => setActiveView('alerts')}
+        >
+          View all ({state.alerts.length})
         </button>
-
       </div>
 
-
       <div className="alerts-list">
-
-        {alerts.map((alert, index) => (
-
-          <div className="alert-item" key={index}>
-
-            <div className={`alert-icon ${alert.level.toLowerCase()}`}>
+        {recentAlerts.map((alert) => (
+          <div
+            className="alert-item clickable"
+            key={alert.id}
+            role="button"
+            tabIndex={0}
+            onClick={() => setSelectedAlertId(alert.id)}
+            onKeyDown={(e) => e.key === 'Enter' && setSelectedAlertId(alert.id)}
+          >
+            <div className={`alert-icon ${alert.severity.toLowerCase()}`}>
               <AlertTriangle size={17} />
             </div>
 
-
             <div className="alert-content">
-
               <strong>
-                {alert.title}
+                <span className="mono-id">{alert.id}</span> {alert.title}
               </strong>
-
               <div className="alert-meta">
-
-                <span className={`severity ${alert.level.toLowerCase()}`}>
-                  {alert.level}
+                <span className={`severity ${alert.severity.toLowerCase()}`}>
+                  {alert.severity}
                 </span>
-
+                <span className="meta-pill">{alert.host}</span>
+                <span className="meta-pill status-mini">{alert.status}</span>
                 <span className="time">
                   <Clock3 size={12} />
-                  {alert.time}
+                  {timeAgo(alert.timestamp)}
                 </span>
-
               </div>
-
             </div>
 
-            <ChevronRight
-              size={17}
-              className="arrow"
-            />
+            <button
+              type="button"
+              className="mini-ai-btn"
+              title="Run AI investigation"
+              onClick={(e) => {
+                e.stopPropagation();
+                setSelectedAlertId(alert.id);
+                runInvestigation(alert.id);
+              }}
+            >
+              <Sparkles size={13} />
+              AI Triage
+            </button>
 
+            <ChevronRight size={16} className="arrow" />
           </div>
-
         ))}
-
       </div>
-
     </div>
   );
 }
 
 export default Alerts;
-

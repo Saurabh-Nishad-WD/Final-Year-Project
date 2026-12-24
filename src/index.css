@@ -1,9 +1,81 @@
+:root {
+  color-scheme: dark;
+  --bg: #050a10;
+  --bg-elev: #080f18;
+  --panel: #0b141e;
+  --panel-2: #0f1b28;
+  --border: #1a2d3d;
+  --border-hi: #244056;
+  --text: #eaf2f9;
+  --text-soft: #9bb0c4;
+  --text-muted: #6e8499;
+  --cyan: #2bc7f7;
+  --cyan-dim: rgba(43, 199, 247, 0.14);
+  --green: #2ddd8a;
+  --green-dim: rgba(45, 221, 138, 0.14);
+  --orange: #f4a443;
+  --orange-dim: rgba(244, 164, 67, 0.14);
+  --red: #ff5e6a;
+  --red-dim: rgba(255, 94, 106, 0.14);
+  --yellow: #e5cb5b;
+  --yellow-dim: rgba(229, 203, 91, 0.14);
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
 html,
 body,
 #root {
   width: 100%;
   min-height: 100%;
-  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070d14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c3142;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #28465e;
+}

@@ -1,4 +1,3 @@
-
 {
   "name": "agentic-ai",
   "private": true,
@@ -12,6 +11,7 @@
   },
   "dependencies": {
     "lucide-react": "^1.47.0",
+    "next": "^16.5.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
